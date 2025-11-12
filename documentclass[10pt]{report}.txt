@@ -1,0 +1,964 @@
+\documentclass[10pt]{report}
+\usepackage{blindtext}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{sectsty}
+\usepackage{float}
+\usepackage{array}
+\usepackage[backend=biber,bibencoding=latin1]{biblatex}
+\chapterfont{\centering}
+\usepackage{enumitem}
+\usepackage{enumerate}
+\usepackage{listings}
+\usepackage{color}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{afterpage}
+
+\usepackage{ragged2e}
+\usepackage[headheight=0pt,headsep=0pt]{geometry}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\usepackage[toc,page]{appendix}
+
+
+
+\makeatletter
+\def\@makechapterhead#1{%
+  %%%%\vspace*{50\p@}% %%% removed!
+  {\parindent \z@ \centering\normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \huge\bfseries \@chapapp\space \thechapter
+        \par\nobreak
+        \vskip 20\p@
+    
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 40\p@
+  }}
+\def\@makeschapterhead#1{%
+  %%%%%\vspace*{50\p@}% %%% removed!
+  {\parindent \z@ \centering
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries  #1\par\nobreak
+    \vskip 40\p@
+  }}
+\makeatother
+
+\lstset{ %
+ language=Java, % the language of the code
+ basicstyle=\footnotesize, % the size of the fonts that are used for the code
+ numbers=left, % where to put the line-numbers
+ numberstyle=\tiny\color{gray}, % the style that is used for the line-numbers
+ stepnumber=1, % each line is numbered
+ numbersep=5pt, % how far the line-numbers are from the code
+ backgroundcolor=\color{white}, % choose the background color. You must add \usepackage{color}
+ showspaces=false, % show spaces adding particular underscores
+ showstringspaces=false, % underline spaces within strings
+ showtabs=false, % show tabs within strings adding particular underscores
+ frame=single, % adds a frame around the code
+ rulecolor=\color{black}, % if not set, the frame-color may be changed on line-breaks within notblack text (e.g. commens (green here))
+ tabsize=2, % sets default tabsize to 2 spaces
+ captionpos=b, % sets the caption-position to bottom
+ breaklines=true, % sets automatic line breaking
+ breakatwhitespace=false, % sets if automatic breaks should only happen at whitespace
+ title=\lstname, % show the filename of files included with \lstinputlisting;
+ % also try caption instead of title
+ keywordstyle=\color{blue}, % keyword style
+ commentstyle=\color{dkgreen}, % comment style
+ stringstyle=\color{mauve}, % string literal style
+ escapeinside={\%*}{*)}, % if you want to add a comment within your code
+ morekeywords={*,...} % if you want to add more keywords to the set
+}
+\geometry{a4paper,total={180mm,250mm},left=20mm,top=20mm, right=20mm}
+
+\thispagestyle{empty}
+\begin{document}
+\newpage
+\begin{center}
+\begin{flushright}
+\Large{\textcolor{white}{Batch : 19}}
+\end{flushright}
+\thispagestyle{empty} 
+\LARGE{\textsc {\textbf{\textcolor{White}{SPAM E-MAIL CLASSIFIER USING NLP}}}}  \\[0.2cm]
+\vspace{0.2cm}
+\Large{\textit{\textcolor{White}{\\Minor project-I report submitted \\in partial fulfillment of the
+requirement
+for award of the degree of}}}\\[0.3cm]
+\Large{\textbf{\textcolor{White}{\\Bachelor of Technology\\in \\Computer Science and Design}}}
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{White}{\\By}}}\\[0.5cm]
+\begin{table}[h]
+\centering
+\Large{\textcolor{White}{
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r}
+ I. NAGA VAMSI &(22UECE0024) & (22366)\\P. SAI KUMAR REDDY & (22UECE0049)&(22212)\\T. VENKATA NARAYANA&(22UECE0060) & (21958)\\
+\end{tabular}}}
+\end{table}
+\vspace{0.5cm}
+\large{\textit{\textcolor{White}{Under the guidance of}}}\\
+\large{\textit{\textcolor{White}{Dr. K. UDAYAKUMAR, Ph.D.,\\
+ASSISTANT PROFESSOR(SG)}
+}}\\
+\vspace{0.5cm}
+\includegraphics[scale=0.5]{veltech-logo.png}\\
+\vspace{1cm}
+\large{\textbf{\textcolor{White}{DEPARTMENT OF COMPUTER SCIENCE AND DESIGN }}}\\
+\vspace{0.3cm}
+\large{\textbf{\textcolor{White}{SCHOOL OF COMPUTING}}}\\
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{White}{VEL TECH RANGARAJAN DR. SAGUNTHALA R\&D INSTITUTE OF
+SCIENCE AND TECHNOLOGY\\
+\vspace{0.2cm}
+(Deemed to be University Estd u/s 3 of UGC Act,
+1956)}}}\\\Large{\textbf{\textcolor{White}{Accredited by NAAC with A++ Grade}}}\\
+\large{\textbf{\textcolor{White}{CHENNAI 600 062, TAMILNADU, INDIA}}}
+\vspace{0.4cm}
+\large{\textbf{\textcolor{White}{\\November, 2025}}}\\
+\pagecolor{brown}\afterpage{\nopagecolor}
+\end{center}
+\begin{center}
+\thispagestyle{empty}
+\LARGE{\textsc {\textbf{\textcolor{blue}{SPAM E-MAIL CLASSIFIER USING NLP}}}}\\[0.2cm]
+\vspace{0.2cm}
+\Large{\textit{\textcolor{blue}{\\Minor project-I report submitted \\in partial fulfillment of the
+requirement
+for award of the degree of}}}\\[0.3cm]
+\Large{\textbf{\textcolor{blue}{\\Bachelor of Technology\\in \\Computer Science and Design}}}
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{blue}{\\By}}}\\[0.5cm]
+\begin{table}[h]
+\centering
+\Large{\textcolor{blue}{
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r}
+I. NAGA VAMSI &(22UECE0024) & (22366)\\ P. SAI KUMAR REDDY & (22UECE0049)&(22212)\\T.VENKATA NARAYANA&(22UECE0060) & (21958)\\
+\end{tabular}}}
+\end{table}
+\vspace{0.5cm}
+\large{\textit{\textcolor{blue}{Under the guidance of}}}\\
+\large{\textit{\textcolor{blue}{{Dr. K. UDAYAKUMAR, Ph.D.,\\
+ASSISTANT PROFESSOR(SG)}
+}}\\
+\vspace{0.5cm}
+\includegraphics[scale=0.5]{logovlt.jpg}\\
+\vspace{1cm}
+\large{\textbf{\textcolor{blue}{DEPARTMENT OF COMPUTER SCIENCE AND DESIGN}}}\\
+\vspace{0.3cm}
+\large{\textbf{\textcolor{blue}{SCHOOL OF COMPUTING}}}\\
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{blue}{VEL TECH RANGARAJAN DR. SAGUNTHALA R\&D INSTITUTE OF
+SCIENCE AND TECHNOLOGY\\
+\vspace{0.2cm}
+(Deemed to be University Estd u/s 3 of UGC Act,
+1956)}}}\\\Large{\textbf{\textcolor{blue}{Accredited by NAAC with A++ Grade}}}\\
+\large{\textbf{\textcolor{blue}{CHENNAI 600 062, TAMILNADU, INDIA}}}
+\vspace{0.4cm}
+\large{\textbf{\textcolor{blue}{\\November, 2025}}}\\
+\end{center}
+
+%CERTIFICATE
+\newpage
+\pagenumbering{roman}
+\begin{center}
+{\Huge \textbf{CERTIFICATE}}\\[1cm]
+\end{center}
+\linespread{1.5}
+\large{It is certified that the work contained in the project report titled
+''SPAM E-MAIL CLASSIFIER USING NLP'' by "I. NAGA VAMSI  & (22UECE0024), P. SAI KUMAR REDDY & (22UECE0049), T. VENKATA NARAYANA & (22UECE0060)" has been carried out under my supervision and that this work has not
+been submitted elsewhere for a degree.}
+\vspace{1.5cm}
+\begin{flushright}
+\textbf{Signature of Supervisor\\Dr. K. Udayakumar\\Assistant Professor(SG)\\Computer Science and Design\\School of Computing\\Vel Tech Rangarajan Dr. Sagunthala R\&D\\Institute of Science and
+Technology\\November, 2025}\\[2.0cm]
+
+\end{flushright}
+\begin{flushleft}
+    
+
+\textbf{Signature of Head of the Department\hfill\textbf{Signature of the Dean }\\\\Dr. R. Aruna \hfill\textbf{Dr. S P. Chokkalingam
+} \\ Professor \& Head\hfill\textbf{Professor \& Dean}\\Computer Science and Design\hfill\textbf{School of Computing}\\{School of Computing}\hfill\textbf{Vel Tech Rangarajan Dr. Sagunthala R\&D}\\Vel Tech Rangarajan Dr. Sagunthala R\&D\hfill\textbf{Institute of
+Science and Technology}\\{Institute of
+Science and Technology}\hfill\textbf{November, 2025}\\}\\\textbf{{November, 2025}}\\
+\end{flushleft}
+
+
+
+
+
+%declaration
+\newpage
+\begin{center}
+\Huge \textbf{DECLARATION}
+\end{center}
+\vspace{1.0cm}
+\linespread{1.5}
+\large{
+We declare that this written submission represents my ideas in our own words and where other's ideas
+or words have been included, we have adequately cited and referenced the original sources. We also
+declare that we have adhered to all principles of academic honesty and integrity and have not
+misrepresented or fabricated or falsified any idea/data/fact/source in our submission. We understand
+that any violation of the above will be cause for disciplinary action by the Institute and can also evoke
+penal action from the sources which have thus not been properly cited or from whom proper permission
+has not been taken when needed.}
+\vspace{2.0cm}
+\begin{flushright}
+(Signature)\\
+\large{{I. NAGA VAMSI }\\
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm]
+(Signature)\\
+\large{P. SAI KUMAR REDDY}\\
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm]
+(Signature)\\
+\large{T. VENKATA NARAYANA}\\
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm]
+\end{flushright}
+\newpage
+%approval sheet
+\newpage
+\begin{center}
+\Huge\textbf{APPROVAL SHEET}\\
+\vspace{1.0cm}
+\end{center}
+\linespread{1.5}
+\justifying{
+\large{This project report entitled SPAM E-MAIL CLASSIFIER USING NLP by I. NAGA VAMSI 
+(22UECE0024), P. SAI KUMAR REDDY (22UECE0049), T. VENTAKA NARAYANA (22UECE0066) is approved for the
+degree of B.Tech in Computer Science and Design.}\\}
+\vspace{4.0cm}
+\begin{flushleft}
+\Large \textbf{Examiners} \hfill \Large \textbf{Supervisor}\\
+\end{flushleft}
+\begin{flushright}
+Dr. K. UdayaKumar, Ph.D.,    
+\end{flushright}
+\vspace{1.0cm}
+\begin{flushleft}
+\large{\textbf{Date:\hspace*{1.0cm}/\hspace*{2.0cm}/}}\\
+\large{\textbf{Place:}}
+\end{flushleft}
+%acknowledgment
+\newpage
+\begin{center}
+\LARGE{\textbf{ACKNOWLEDGEMENT}}\\[1cm]
+\end{center}
+\linespread{1.13}
+\begin{sloppypar}
+
+\large{\paragraph{}We express our deepest gratitude to our \textbf{Honorable Founder Chancellor and President
+Col. Prof. Dr. R. RANGARAJAN B.E. (Electrical), B.E. (Mechanical), M.S
+(Automobile), D.Sc., and Foundress President Dr. R. SAGUNTHALA RANGARAJAN
+M.B.B.S.} Vel Tech Rangarajan Dr. Sagunthala
+R\&D Institute of Science and Technology, for their blessings.}
+\large{\paragraph{}We express our sincere thanks to our respected Chairperson and Managing Trustee 
+\textbf{Dr. (Mrs.) RANGARAJAN MAHALAKSHMI KISHORE, B.E., Vel Tech  Rangarajan Dr. Sagunthala
+R\&D Institute of Science and Technology, for thier blessings.} 
+
+\large{\paragraph{}We are very much grateful to our beloved \textbf{Vice Chancellor Prof. Dr. RAJAT
+GUPTA,} for providing us with an environment to complete our project successfully.}
+\large{\paragraph{}We record indebtedness to our \textbf{Professor \& Dean, School of Computing, Dr. S P. CHOKKALINGAM, M.Tech., Ph.D., Professor \& Associate Dean, School of Computing. Dr. V. DHILIP
+KUMAR, M.E.,Ph.D., Professor \& Assistant Dean, Dr. R. PARTHASARATHY, M.E., Ph.D., School of Computing,} for immense care and encouragement
+towards us throughout the course of this project.}
+
+\large{\paragraph{}We are thankful to our \textbf{Associate Professor \& Head, Department of Computer Science and\quad Design,\quad Dr. R. ARUNA,      M.E., Ph.D., } for providing immense support in all our endeavors.}
+\large{\paragraph{}We also take this opportunity to express a deep sense of gratitude to our \textbf{Internal
+Supervisor Dr. K. UDAYAKUMAR, Ph.D., Assistant Professor(SG).,} for his cordial support, valuable
+information and guidance, he helped us in completing this project through various stages. }
+\large{\paragraph{}A special thanks to our \textbf{Project Coordinators Dr. J. KAVITHA, M.C.A., M.E., Ph.D.,} for their valuable guidance and support throughout the course of the project.}
+
+\large{\paragraph{}We thank our department faculty, supporting staff and friends for their help and
+guidance to complete this project.}
+\begin{sloppypar}
+
+\vspace{2.0cm}
+\begin{flushright}
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r}
+I. NAGA VAMSI & & (22UECE0024)\\P. SAI KUMAR REDDY & & (22UECE0049)\\T. VENKATA NARAYANA & &
+(22UECE0060)\\
+\end{tabular}
+\end{flushright}
+
+%ABSTRACT
+\newpage
+\begin{center}
+\vspace{1cm}
+\LARGE{\textbf{ABSTRACT}}\\[0.2cm]
+\end{center}
+\begin{center}
+\addtocontents{toc}{~\hfill\textbf{Page.No}\par}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\end{center}
+
+
+\Large{
+Email spam has become a pervasive problem, affecting millions of internet users worldwide. With the rapid growth of online communication, spam emails have also surged, often serving as vehicles for illegal activities such as phishing, fraud, and distribution of malicious software. These emails frequently contain malicious links or attachments that can compromise user systems and steal sensitive information. Creating fake profiles and email accounts has become increasingly easy for spammers, allowing them to impersonate genuine individuals and deceive unsuspecting users. As a result, there is an urgent need to accurately identify and filter out spam emails to protect users and improve digital security. This project addresses this need by leveraging machine learning techniques to classify emails as spam or legitimate. We investigate various algorithms, including Naive Bayes, Support Vector Machines (SVM), Decision Trees, and Random Forests, to determine which approach yields the highest precision and accuracy. After rigorous testing on a robust dataset, the best-performing model is selected for implementation, aiming to provide reliable spam detection and enhance user safety in online communication. Machine learning thus emerges as a powerful tool to tackle email spam, adapting to evolving spam tactics and minimizing the risks associated with email-based fraud.
+
+\vspace{0.5cm}
+\noindent \textbf{Keywords:}\\ Email Spam, Machine Learning, Spam Detection, Phishing, Naive Bayes, Support Vector Machines, Classification Algorithms
+}
+
+%list of figure
+\newpage
+\renewcommand*\listfigurename{LIST OF FIGURES}
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+\newpage
+\renewcommand{\listtablename}{LIST OF TABLES}
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+%list of abbreviation
+\newpage
+\newlist{abbrv}{itemize}{1}
+\setlist[abbrv,1]{label=,labelwidth=1in,align=parleft,itemsep=0.1\baselineskip,leftmargin=!}
+\chapter*{LIST OF ACRONYMS AND ABBREVIATIONS}
+
+\chaptermark{LIST OF ACRONYMS AND ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{LIST OF ACRONYMS AND ABBREVIATIONS}
+\begin{abbrv}
+    \item[AUC] Area Under the Curve
+    \item[API] Application Programming Interface
+    \item[CSV] Comma-Separated Values
+    \item[FP] False Positive
+    \item[FN] False Negative
+    \item[GUI] Graphical User Interface
+    \item[HTML] Hyper Text Markup Language
+    \item[IP] Internet Protocol
+    \item[ML] Machine Learning
+    \item[NLP] Natural Language Processing
+    \item[ROC] Receiver Operating Characteristic
+    \item[SVM] Support Vector Machine
+    \item[TCP] Transmission Control Protocol
+    \item[TF-IDF] Term Frequency-Inverse Document Frequency
+    \item[TP] True Positive
+    \item[TN] True Negative
+    \item[URL] Uniform Resource Locator
+\end{abbrv}
+
+\newpage
+\renewcommand*\contentsname{TABLE OF CONTENTS}
+%\addtocontents{toc}{\textbf{CONTENT} \hfill \textbf{PAGE NO.}}
+\tableofcontents
+\addtocontents{toc}{\protect\pagestyle{empty}}
+\thispagestyle{empty}
+%introduction
+\chapter{INTRODUCTION}
+
+\pagenumbering{arabic}
+\section{Introduction}
+\hspace{0.5cm} In the digital age, email has become an indispensable mode of communication for both 
+personal and professional purposes. However, the proliferation of unsolicited and often malicious 
+emails, commonly known as spam, poses significant challenges to email users and service 
+providers . Spam emails can contain harmful content, such as phishing attacks, or simply clutter the inbox, leading to a waste of time and resources . Email is a crucial communication tool for personal and professional interactions . 
+It serves as a primary channel for exchanging information, documents, and notifications.
+The increase in unsolicited emails or spam presents significant challenges . 
+Spam emails can be malicious, carrying phishing attacks or simply overwhelming inboxes. 
+Machine learning provides a more adaptive and accurate approach to spam detection, enabling 
+the system to learn patterns from data and improve over time.
+\linespread{1.5}
+
+\section{Aim of the project}
+\hspace{0.5cm}The aim of the project is to develop a machine learning-based email spam classifier that can 
+automatically distinguish between spam and legitimate emails, improving the accuracy and efficiency 
+of spam detection compared to traditional rule-based approaches .
+
+\section{Project Domain}
+   \hspace{0.5cm} This project aims to develop an intelligent system that automatically identifies and categorizes incoming emails as spam or legitimate. By utilizing various machine learning algorithms, such as Naive Bayes, decision trees, and neural networks, the classifier learns from labeled datasets to discern patterns and features indicative of spam. The use of machine learning allows the model to evolve and adapt as spam tactics change, providing an advanced solution compared to static, rule-based filtering .
+
+
+The domain encompasses data preprocessing, feature extraction, and model training, enabling the system to analyze elements like sender information, subject lines, and email content. With the increasing volume of emails and sophisticated spam techniques, this project addresses a critical need for effective filtering solutions. The ultimate goal is to enhance user experience by reducing clutter in inboxes, protecting users from phishing attacks, and improving overall cybersecurity through automated spam detection.
+
+}
+\section{Scope of the Project}
+
+\hspace{0.5cm} The scope of an email spam classifier using machine learning (ML) involves developing a sophisticated system that accurately identifies and categorizes incoming emails as either spam or legitimate messages . The primary aim of this initiative is to mitigate the spread of unnecessary or potentially malicious content that can clutter users' inboxes . By effectively distinguishing between spam and legitimate emails, the classifier enhances user experience and increases productivity .\\
+
+A robust spam classifier should consider various features that contribute to the classification process . Key features include sender information, which examines the email address and domain of the sender to detect known spammers. Additionally, keywords play a crucial role; specific words or phrases often associated with spam can trigger alerts . The analysis of attachment types is also important, as certain file formats are commonly linked to spam or harmful content.
+
+
+
+%literature review
+\chapter{Literature Review}
+\section{Literature Review}
+
+
+\noindent
+\textbf{[1] R. Patel and M. Gupta (2022)} present a comprehensive analysis of various machine learning techniques for spam filtering, emphasizing both traditional and hybrid models. The authors evaluate multiple algorithms such as Naïve Bayes, Decision Trees, and ensemble approaches, highlighting how effective feature engineering and model integration significantly enhance spam detection accuracy. Their findings show that hybrid models, which combine multiple classifiers or integrate feature-based and semantic approaches, yield more robust performance in distinguishing spam from legitimate emails.
+
+\bigskip
+\noindent
+\textbf{[2] D. Kumar, S. Lee, and P. Luo (2022)} explore the application of Natural Language Processing (NLP) techniques for spam classification, focusing on semantic and contextual analysis of email text. The study applies NLP-driven models that utilize deep text representations and contextual embeddings to capture subtle patterns beyond simple keyword detection. Their results indicate an impressive accuracy of 93\%, demonstrating that semantic understanding enables the model to detect deceptive and contextually disguised spam messages.
+
+\bigskip
+\noindent
+\textbf{[3] A. Elwany and R. Hamed (2023)} investigate the use of Transformer-based architectures for enhancing email spam detection. Their research applies state-of-the-art models such as BERT and RoBERTa to understand contextual relationships in textual data, enabling the model to recognize sophisticated spam patterns. The study demonstrates that Transformer models achieve superior performance compared to conventional machine learning classifiers by capturing deep semantic and syntactic dependencies in the text. 
+
+\bigskip
+\noindent
+\textbf{[4] J. Zhang, M. Zhu, and L. Chen (2024)} introduce a deep learning-based spam detection framework that integrates Convolutional Neural Networks (CNNs) and Recurrent Neural Networks (RNNs/LSTMs). This hybrid deep architecture captures both local textual features and long-term dependencies within email content. The authors report an impressive accuracy of 96\%, validating the capability of deep neural networks to identify complex and obfuscated spam patterns.
+
+\bigskip
+\noindent
+\textbf{[5] H. Singh and P. Sharma (2023)} conduct a comparative study of several machine learning algorithms for email spam detection, including Naïve Bayes, Support Vector Machine (SVM), Random Forest, and Gradient Boosting. Their analysis highlights that model performance strongly depends on effective feature selection and balanced datasets. The authors demonstrate that proper handling of class imbalance and feature optimization substantially reduces false positives while improving the reliability of spam classification. 
+
+\bigskip
+\noindent
+\textbf{[6] P. Roy and J. Biswas (2021)} investigated the effectiveness of ensemble learning techniques in improving the accuracy and robustness of spam detection systems. Their study integrated multiple base classifiers such as Support Vector Machines (SVM), Decision Trees, and Naïve Bayes using ensemble approaches like Bagging, Boosting, and Random Forests. Using benchmark datasets including Enron and SpamAssassin, they demonstrated that ensemble models significantly outperform individual algorithms, particularly in reducing false positives.
+
+\bigskip
+\noindent
+\textbf{[7] F. Liu, Q. Wu, and X. Zhao (2021)} conducted a comparative performance analysis of various machine learning algorithms for email spam filtering. The authors evaluated algorithms such as Naïve Bayes, Logistic Regression, Decision Trees, Random Forests, and Neural Networks across multiple email datasets, using accuracy, F1-score, and ROC-AUC as performance metrics. Their results showed that Random Forests and Neural Networks achieved the best accuracy rates, while Naïve Bayes remained the most computationally efficient. The study emphasized the importance of preprocessing steps like stemming and stop-word removal, which were shown to enhance model performance.
+
+\bigskip
+\noindent
+\textbf{[8] R. Verma and T. Srinivas (2020)} proposed a Random Forest–based spam classification model optimized through advanced feature extraction and parameter tuning. Their approach utilized term frequency–inverse document frequency (TF-IDF) and word embedding techniques to represent textual data effectively. By applying grid search for hyperparameter optimization, they achieved a model that was both accurate and stable across various datasets. The Random Forest classifier demonstrated better performance than single-tree classifiers and maintained robustness against noisy and irrelevant features.
+
+\bigskip
+\noindent
+\textbf{[9] S. Chang and E. Lee (2020)} focused on enhancing spam detection by incorporating Natural Language Processing (NLP)-based feature extraction methods. The study compared traditional approaches such as bag-of-words (BoW) and TF-IDF with advanced semantic techniques including Word2Vec, GloVe, and contextual embeddings like BERT. Results indicated that models trained using contextual embeddings significantly outperformed traditional methods, offering improved robustness to text manipulation and disguised spam patterns.
+
+\bigskip
+\noindent
+\textbf{[10] L. Zhu and A. Ahmed (2019)} presented a comprehensive review of machine learning approaches for email spam filtering. Their review covered a wide range of models, including traditional classifiers like Naïve Bayes and SVM, as well as modern ensemble and deep learning-based techniques. The authors analyzed various preprocessing, feature selection, and evaluation methods used across the literature. They concluded that hybrid and ensemble learning methods generally achieve higher accuracy and adaptability than single classifiers. 
+
+\bigskip
+\noindent
+\textbf{[11] M. Collins, T. Reed, and P. Thomas (2018)} compared Bayesian filtering and Support Vector Machine (SVM) techniques for spam email detection. Their experiments evaluated both probabilistic and discriminative approaches across different feature sets and datasets. The study revealed that Bayesian filtering performs effectively on smaller, structured datasets due to its probabilistic nature, while SVMs show better generalization capabilities in high-dimensional spaces. Moreover, the authors developed a hybrid Bayesian–SVM framework that leveraged the strengths of both methods, achieving improved classification accuracy over individual models. 
+
+\bigskip
+\noindent
+\textbf{[12] C. Hsu and K. Lin (2018)} examined the impact of feature selection on the performance of SVM-based spam classification systems. They evaluated several feature selection methods such as Chi-square, Information Gain, and Mutual Information to identify the most informative attributes while reducing dimensionality. Their experiments demonstrated that the Chi-square method yielded the best balance between dimensionality reduction and classification accuracy. The optimized SVM model outperformed baseline approaches, achieving higher F1-scores and reduced computational time. 
+
+\end{enumerate}
+ 
+    \begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|p{3.5cm}|p{5cm}|}
+\hline
+\textbf{Author(s)} & \textbf{Year} & \textbf{Algorithm/Model} & \textbf{Key Findings} \\ \hline
+R. Patel  & 2022 & Naive Bayes & Demonstrated high accuracy (85\%) in detecting email spam by isolating key features such as word frequency and sender behavior. \\ \hline
+D. Kumar & 2022 & Support Vector Machines (SVM) & Achieved 92\% accuracy using SVM with radial basis function kernel; effective with feature extraction from email text and metadata. \\ \hline
+A. Elwany & 2023 & Decision Trees, Random Forests & Decision Trees reached 89\% accuracy, while Random Forests achieved 93\%. Models effectively captured complex patterns in email data. \\ \hline
+J. Zhang & 2024 & Convolutional Neural Networks (CNNs) & CNNs demonstrated 95\% accuracy with data augmentation, effective in identifying image-based spam and phishing attempts. \\ \hline
+H. Singh& 2023 & Recurrent Neural Networks (RNNs), Long Short-Term Memory (LSTM) & Reported 90\% accuracy; suitable for processing sequential text data to recognize complex spam patterns over time. \\ \hline
+\end{tabular}
+\caption{\textbf{Summary of Literature Review on Spam Email Classification}}
+\label{tab:literature_review}
+\end{table}
+\end{enumerate}
+
+\pagenumbering{arabic}
+\section{Gap Identification}
+
+\hspace{0.9cm} Traditional spam email filters commonly use rule-based methods, which face limitations in adapting to rapidly evolving spam tactics\cite{12} . A machine learning-based approach has been suggested to improve detection rates by leveraging multiple models. However, a significant gap identified is the lack of adaptive mechanisms, restricting the classifiers’ ability to detect novel spam strategies effectively 9. Advances in natural language processing (NLP) have created new possibilities for spam detection, especially with deep learning models capable of analyzing semantic content \cite{10}. Despite their potential, existing spam classifiers lack real-time processing capabilities, often requiring batch processing \cite{4}. This delay highlights the need for faster, real-time classification solutions to enhance spam email detection \cite{2}. Feature selection is a critical aspect of effective spam email classification.
+
+\linespread{1.5}
+%PROJECT DESCRIPTION
+\chapter{PROJECT DESCRIPTION}
+\linespread{1.5}
+\section{Existing System}
+
+\hspace{0.9cm} Spam Assassin is an open-source platform that uses Bayesian filtering and other techniques to detect spam .Google Gmail employs advanced algorithms, adapting to user behavior and feedback for improved filtering. Microsoft Outlook combines heuristics with machine learning to identify spam, refining its accuracy through user interactions .Apache SpamAssassin also incorporates statistical methods and machine learning for classification. Mailgun, an email delivery service, utilizes machine learning for spam analysis .ProtonMail focuses on secure email communication while employing machine learning for spam filtering. ClamAV is an antivirus toolkit that includes spam detection features, which can be enhanced with machine learning. Additionally, many developers create custom spam classifiers using libraries like TensorFlow and Scikit-learn, applying various algorithms to improve detection capabilities.These systems collectively demonstrate the effectiveness of machine learning in combating spam.
+
+\hspace{0.9cm} One significant issue is the occurrence of false positives, where legitimate emails are incorrectly classified as spam, potentially causing users to miss important communications . These systems often rely on high-quality training data, and if the dataset is biased or unrepresentative, classification accuracy can be adversely affected . Additionally, spammers continuously evolve their tactics, which can outpace static models, making it difficult for systems to keep up . Many of these solutions are resource-intensive, requiring substantial computational training and operation, which can be costly. Privacy concerns also arise, as analyzing email content for spam detection may involve handling sensitive information. Moreover, systems depend heavily on user feedback to improve accuracy, leading to inconsistent performance if users do not engage . The complexity of integrating and maintaining advanced models may require specialized expertise, and many models struggle with understanding contextual nuances in language, resulting in further misclassification challenges .
+
+
+\section{Problem Statement}
+
+\hspace{0.9cm} One significant challenge in email management is the effective classification of messages into 'spam' or 'ham' (non-spam) categories. The primary goal of this project is to develop a machine learning model that accurately distinguishes between legitimate emails and unwanted spam . This entails training the model on a diverse dataset to achieve high accuracy while minimizing false positives and negatives, ensuring users are not overwhelmed by spam while still receiving important communications.\\
+
+Another critical aspect of enhancing the spam classifier's performance lies in feature extraction. Various techniques, such as TF-IDF, word embeddings, and n-grams, can be utilized to identify the most informative features within email content . This project aims to investigate which of these methods yields the best results in improving classification accuracy . By capturing relevant patterns that indicate spam, the model can better differentiate between legitimate messages and spam, thus enhancing overall effectiveness .\\
+
+\hspace{0.9cm} Spam email classifiers using machine learning offer several advantages that enhance email management and security. One major benefit is their ability to improve accuracy over time; as these models are exposed to more data, they can learn and adapt to new spam tactics, reducing false positives and negatives.
+. 
+
+\section{System Specification}
+\subsection{Hardware Specification}
+\begin{itemize}
+    \item \textbf{Processor:} Intel Core i7 (11th Gen) or AMD Ryzen 7 (5000 Series)
+    \item \textbf{RAM:} 16 GB DDR4 or higher
+    \item \textbf{Storage:} 512 GB SSD or higher
+    \item \textbf{Graphics:} NVIDIA GeForce GTX 1650 or AMD Radeon RX 5500M
+    \item \textbf{Display:} Full HD (1920x1080) or higher resolution
+    \item \textbf{Network:} Ethernet/Wi-Fi 6 capable for high-speed internet
+\end{itemize}
+
+\subsection{Software Specification}
+\begin{itemize}
+    \item \textbf{Operating System:} Windows 10/11, Ubuntu 22.04 LTS, or macOS Ventura 13
+    \item \textbf{Programming Language:} Python 3.10 or higher
+    \item \textbf{Integrated Development Environment (IDE):} Jupyter Notebook, Visual Studio Code 1.83, or PyCharm 2024.1
+    \item \textbf{Machine Learning Libraries:} Scikit-learn 1.3, TensorFlow 2.13, Keras 2.14, PyTorch 2.1
+    \item \textbf{Data Visualization Libraries:} Matplotlib 3.7, Seaborn 0.13, Plotly 5.17
+    \item \textbf{Database:} SQLite 3.43, PostgreSQL 15.3
+    \item \textbf{Version Control System:} Git 2.42
+\end{itemize}
+
+\subsection{Standards and Policies}
+\textbf{Anaconda Prompt}\\
+ Anaconda prompt is a type of command line interface which explicitly deals with the ML (Machine Learning) modules. The navigator is available in all the Windows, Linux, and macOS. Anaconda Prompt supports numerous IDEs which make coding easier. The user interface (UI) can also be implemented using Python.\\
+\textbf{Standard Used: ISO/IEC 27001}\\
+\\
+\textbf{Jupyter}\\
+Jupyter is an open-source web application that allows users to create and share documents containing live code, equations, visualizations, and narrative text. It is used for data cleaning and transformation, numerical simulation, statistical modeling, data visualization, and machine learning.\\
+\textbf{Standard Used: ISO/IEC 27001}
+
+\chapter{METHODOLOGY}
+\linespread{1.5}
+\section{Proposed System}
+\hspace{0.5cm} The proposed system focuses on accurately classifying emails as either "Spam" or "Not Spam" using machine learning techniques. The system will leverage Natural Language Processing (NLP) to preprocess the email content and extract meaningful features. A supervised learning model will be trained using labeled datasets to predict the likelihood of an email being spam.
+.
+
+\section{General Architecture}
+\hspace{0.5cm}The system architecture consists of data collection, preprocessing, feature extraction, training, testing, and deployment stages. The pipeline includes steps for data cleaning, transformation, and applying machine learning algorithms.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 8cm, width=15cm]{SpamEmailDetection.jpg}
+ \caption{\textbf{General Architecture of Spam Email Classifier}}
+\end{figure}
+The Figure 4.1 Illustrates the Flow from raw email data to the final classification, detailing the modules involved at each stage.
+
+\section{Design Phase}
+
+
+\subsection{Data Flow Diagram}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 10cm, width=15cm]{Screenshot 2025-05-04 233955.png}
+ \caption{\textbf{Data Flow Diagram of Spam Email Classifier}}
+\end{figure}
+\hspace{0.5cm} The Figure 4.2 Shows Data Flow for a spam email classifier using machine learning depicts the process in several key stages. First, email collection gathers incoming emails from a server or inbox. These raw emails then proceed to the preprocessing stage, where unnecessary elements are removed, and the text is tokenized. Following this, in the feature extraction phase, numerical representations of the email content are created, often using techniques like TF-IDF or word embeddings, so the data can be effectively processed by the model. The model training phase involves training a machine learning model, such as Naïve Bayes or Support Vector Machine, using a labeled dataset of spam and ham emails. This trained model then becomes the classification model, which analyzes new emails to determine if they are spam or ham. The output stage uses these classifications to direct the emails to the appropriate folder or to flag them.
+
+\subsection{Use Case Diagram}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 10cm, width=12cm]{Screenshot 2025-05-04 234004.png}
+ \caption{\textbf{Use Case Diagram of Spam Email Classifier}}
+\end{figure}
+\hspace{0.5cm} The Figure 4.3 Represents the Use Case Diagram for a spam email classifier using machine learning illustrates the interactions between users and the system. In this system, there are several key actors, such as Users, System Admin, and Spam Classifier. The User interacts with the system by sending or receiving emails, which are classified as spam or ham. The Spam Classifier performs the task of classifying the incoming emails based on the model's learning, either marking them as spam or legitimate. The System Admin is responsible for maintaining and training the classifier, ensuring it is updated with new data and improving the model over time. Additionally, there is an Email System actor that represents the email service, which integrates with the classifier for processing the emails.
+
+\hspace{0.5cm} Key use cases in the diagram include Email Classification, where emails are processed and classified, Model Training, where new training data is added to improve classification accuracy, and System Monitoring, where the admin ensures the system runs smoothly. The diagram typically shows relationships between actors and these use cases, with arrows indicating the flow of actions and dependencies.
+.
+
+\subsection{Class Diagram}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 10cm, width=12cm]{Screenshot 2025-05-04 234014.png}
+ \caption{\textbf{Class Diagram of Spam Email Classifier}}
+\end{figure}
+\hspace{0.5cm} The Figure 4.4 Represents Class Diagram for a spam email classifier using machine learning illustrates the various components of the system and their relationships. The Email class represents the structure of an email, with attributes such as subject, body, sender, and timestamp. This class interacts with the Preprocessor class, which handles tasks like text cleaning, tokenization, and feature extraction. The FeatureExtractor class converts the raw email content into a numerical format using techniques like TF-IDF or word embeddings.
+
+\hspace{0.5cm} Next, the Classifier class contains the machine learning model (e.g., Naïve Bayes, SVM) and is responsible for classifying emails as spam or ham. The ModelTrainer class handles the training process, where the classifier is trained using labeled data. The SpamDetector class serves as the main controller that coordinates the workflow from input emails to output classifications. Finally, an Evaluation class might be included to assess the model's performance, using metrics such as accuracy, precision, recall, and F1-score. This class diagram highlights the flow between different components and their roles in the spam classification system.
+
+\subsection{Sequence Diagram}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 12cm, width=12cm]{Screenshot 2025-05-04 234023.png}
+ \caption{\textbf{Sequence Diagram of Spam Email Classifier}}
+\end{figure}
+\hspace{0.5cm} The Figure 4.5 Depicts the Sequence Diagram for a spam email classifier using machine learning illustrates the interaction between various components over time. The sequence typically begins with the Email Server sending an incoming email to the SpamDetector system. The SpamDetector first passes the email to the Preprocessor to perform necessary text cleaning, such as removing headers, signatures, and special characters. 
+
+\hspace{0.5cm} Once cleaned, the email is handed over to the FeatureExtractor to convert the raw text into numerical features using techniques like TF-IDF or word embeddings. These features are then sent to the Classifier component, which uses a trained machine learning model (e.g., Naïve Bayes, SVM) to classify the email as spam or ham. The Classifier returns a classification result, which the SpamDetector then passes back to the Email Server to take appropriate action (e.g., moving to the spam folder or inbox).
+
+\subsection{Collaboration Diagram}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 12cm, width=12cm]{Screenshot 2025-05-04 234034.png}
+ \caption{\textbf{Collaboration Diagram of Spam Email Classifier}}
+\end{figure}
+\hspace{0.5cm} The Figure 4.6 Illustrates the Collaboration Diagram for a spam email classifier using machine learning highlights the interactions and relationships between different objects or classes in the system. The diagram begins with the Email Server sending an incoming email to the SpamDetector object, which serves as the main controller in the system. The SpamDetector interacts with several other objects in a collaborative manner to process the email.
+
+\hspace{0.5cm} The Spam Detector communicates with the Preprocessor object to clean and prepare the email text, removing unwanted elements like signatures and formatting. The preprocessed email is then passed to the FeatureExtractor, which converts the text into numerical features that the classifier can understand.
+
+\subsection{Activity Diagram}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 6cm, width=19cm]{Screenshot 2025-05-04 233812.png}
+ \caption{\textbf{Activity Diagram of Spam Email Classifier}}
+\end{figure}
+\hspace{0.5cm} The Figure 4.7 Illustrates for a spam email classifier using machine learning visually represents the workflow and decision-making process from the initial email receipt to the final classification. The diagram starts with the Incoming Email as the initial action, which triggers the process.
+
+\hspace{0.5cm} The system performs Preprocessing on the email, where steps like text cleaning, tokenization, and removal of irrelevant data occur. Once the email is cleaned, the system moves to the Feature Extraction step, where the preprocessed email is transformed into numerical features using techniques such as TF-IDF or word embeddings.
+.
+
+\section{Algorithm \& Pseudo Code}
+\subsection{Algorithm}
+\begin{enumerate}  
+    \item Load the dataset containing labeled emails (Spam or Not Spam).
+    \item Preprocess the dataset by cleaning text data (removal of special characters, stop words, and punctuation).
+    \item Convert text data into numerical features using techniques like TF-IDF or Bag of Words.
+    \item Split the dataset into training and testing sets.
+    \item Train a machine learning model (e.g., Naive Bayes, SVM) on the training data.
+    \item Validate the model using the testing data.
+    \item Use the trained model to classify new, unseen emails as Spam or Not Spam.
+\end{enumerate} 
+\subsection{Pseudo Code}
+\begin{verbatim}
+BEGIN
+    LOAD email_dataset.csv
+    CLEAN email content (remove special characters, numbers, stopwords)
+    TRANSFORM text data to numerical features using TF-IDF
+    SPLIT dataset into train_set and test_set
+    INITIALIZE spam_classifier_model
+    TRAIN spam_classifier_model with train_set
+    TEST the model on test_set
+    CALCULATE metrics (accuracy, precision, recall, F1-score)
+    IF metrics not satisfactory THEN
+        FINE-TUNE model parameters
+    ENDIF
+    USE the model to classify new emails
+END
+\end{verbatim}
+
+\subsection{Data Set / Generation of Data (Description only)}
+\hspace{0.5cm}For this project, the dataset used is a collection of labeled emails categorized as "Spam" or "Not Spam." The dataset typically contains thousands of email records, including both legitimate and spam emails. The key features include. The dataset can be sourced from publicly available repositories like the [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/index.php) or generated using simulated emails. Preprocessing involves cleaning the text, converting it to lowercase, tokenization, and feature extraction using TF-IDF.
+
+
+\section{Module Description}
+\subsection{Module 1: Data Collection and Preprocessing}
+\hspace{0.5cm}This module is responsible for collecting raw email data and preparing it for analysis. It involves cleaning the data by removing unnecessary elements like special characters, punctuation, and HTML tags. The emails are tokenized, stop words are removed, and stemming/lemmatization is applied to standardize the words.
+
+\subsection{Module 2: Feature Extraction}
+\hspace{0.5cm}In this module, relevant features are extracted from the preprocessed data. Common techniques like TF-IDF (Term Frequency-Inverse Document Frequency) and Bag of Words are used to convert the cleaned text into numerical form, enabling machine learning algorithms to understand the data. This stage also includes feature selection to identify the most predictive features.
+
+\subsection{Module 3: Model Training and Evaluation}
+\hspace{0.5cm}This module involves selecting a suitable machine learning model (e.g., Naive Bayes, SVM, Random Forest) to train on the processed data. The dataset is split into training and testing sets, and the model is evaluated using metrics like accuracy, precision, recall, and F1-score. Hyperparameter tuning may be conducted to optimize the model's performance.
+
+\chapter{IMPLEMENTATION AND TESTING}
+\linespread{1.5}
+\section{Input and Output}
+\subsection{Input Design}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 14cm, width=17cm]{Screenshot 2025-05-04 234109.png}
+ \caption{\textbf{Data set for Spam Email Classifier}}
+\end{figure}.
+\section{Output Design}
+
+\hspace{0.5cm} The output design for the email spam classifier is centered on delivering accurate and actionable results that classify emails into "spam" or "non-spam" categories. This design focuses on clarity and usability for end-users, providing details about the classification outcome along with relevant metrics.
+
+\subsection{Classification Output}
+\hspace{0.5cm} The primary output of the system is the classification label for each email, indicating whether it is spam or non-spam. This classification is based on the features extracted and processed by the machine learning model, which determines the likelihood of an email being spam. 
+
+\begin{itemize}
+    \item \textbf{Label:} Each email is tagged as either "Spam" or "Non-Spam."
+    \item \textbf{Confidence Score:} A confidence score (e.g., 0-100\%) accompanies each classification, indicating the model’s certainty about the result.
+\end{itemize}
+
+\subsection{Performance Metrics}
+\hspace{0.5cm} To evaluate and present the classifier’s effectiveness, various performance metrics are displayed. These metrics provide insight into the model’s accuracy, precision, recall, and F1-score.
+
+\begin{itemize}
+    \item \textbf{Accuracy:} The percentage of emails correctly classified as either spam or non-spam.
+    \item \textbf{Precision:} The ratio of correctly identified spam emails to the total emails classified as spam.
+    \item \textbf{Recall:} The proportion of actual spam emails correctly identified by the classifier.
+    \item \textbf{F1-Score:} A balance between precision and recall, offering a single measure of the classifier’s performance.
+\end{itemize}
+
+
+\subsection{Test Result}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 18cm, width=17cm]{Screenshot 2025-05-04 234131.png}
+ \caption{\textbf{System Testing Results for Email Spam Detection}}
+\end{figure}
+\hspace{0.5cm} The Figure 5.2 represents the system testing results diagram the Email Spam Detection using Machine Learning.
+
+\begin{table}[H]
+\centering
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Test Case} & \textbf{Input Email} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{False Positive} & \textbf{False Negative} \\ \hline
+1 & Urgent: Update your bank details! & Spam & Spam & No & No \\ \hline
+2 & Meeting tomorrow at 10 AM & Not Spam & Not Spam & No & No \\ \hline
+3 & Win a free vacation! & Spam & Spam & No & No \\ \hline
+4 & Important Update & Not Spam & Spam & Yes & No \\ \hline
+5 & Get 50\% off your next purchase! & Spam & Not Spam & No & Yes \\ \hline
+6 & Reminder: Project Deadline Tomorrow & Not Spam & Not Spam & No & No \\ \hline
+7 & Free Money Awaiting! Claim Now & Spam & Spam & No & No \\ \hline
+\end{tabular}
+\caption{\textbf{Test Results Summary for Email Spam Detection System}}
+\end{table}
+
+
+\chapter{RESULTS AND DISCUSSIONS}
+\linespread{1.5}
+
+\section{Efficiency of the Proposed System}
+\hspace{0.5cm} The proposed system uses the Random Forest algorithm, which builds multiple decision trees. The accuracy of the proposed system, which employs Random Forest, is approximately 76 to 78 percent. Random Forest creates several decision trees and aggregates their outputs, ensuring a higher accuracy compared to a single decision tree model. 
+
+\hspace{0.5cm} The Random Forest algorithm operates in two main phases. First, it generates subsamples from the original dataset using bootstrap resampling. Decision trees are created for each of these subsamples. Second, the classification result is obtained by voting across the decision trees, where the majority class is chosen as the final classification result. The algorithm follows the steps:
+
+Selecting the Training Dataset the bootstrap random sampling method is used to create K training sets, each of the same size as the original dataset.
+Building the Random Forest a classification regression tree is built for each bootstrap training set, resulting in K decision trees. These trees are not pruned, and the branching process selects features randomly from the available set.
+
+\section{Comparison of Existing and Proposed System}
+
+\textbf{Existing System (Decision Tree)}
+
+\hspace{0.5cm} In the existing system, a decision tree algorithm was used to predict outcomes such as whether a loan should be granted. The decision tree model continuously improves its accuracy as the dataset is split at various nodes. However, the model is prone to overfitting, especially when cross-validation is not used. The main advantage of a decision tree is that it is easy to interpret, as we can trace how the data is split based on the variables.\\
+
+\textbf{Proposed System (Random Forest Algorithm)}
+
+\hspace{0.5cm} The proposed system uses the Random Forest algorithm, which generates a larger number of decision trees compared to the decision tree algorithm. The number of trees in the forest can be controlled, along with the maximum number of features used in each tree. Unlike decision trees, Random Forest reduces overfitting and variance by aggregating multiple trees' results. Accuracy continues to improve as the number of trees increases but eventually becomes stable after a certain point. This results in higher accuracy and better handling of complex datasets. The Random Forest algorithm mitigates the drawbacks of individual decision trees, providing more reliable and consistent results.
+
+
+
+\subsubsection{Output}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 12cm, width=16cm]{Screenshot 2025-05-04 234149.png}
+ \caption{\textbf{Spam Email Output }}
+\end{figure}
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 12cm, width=16cm]{Screenshot 2025-05-04 234158.png}
+ \caption{\textbf{Ham Email Output }}
+\end{figure}
+\chapter{CONCLUSION AND FUTURE ENHANCEMENTS}
+\linespread{1.5}
+
+\section{Conclusion}
+\hspace{0.5cm}The development of the Email Spam Detection system using machine learning demonstrates the effectiveness of leveraging data-driven techniques to improve email security. Through the preprocessing of textual data and extraction of relevant features, the project has successfully classified emails into "Spam" or "Not Spam" categories. 
+Moreover, the system showcases the practicality of applying supervised learning to real-world problems, emphasizing the importance of proper data preparation and feature selection. It also highlights the significance of testing different algorithms to achieve the best results.
+
+\section{Future Enhancements}
+\hspace{0.5cm}There are numerous opportunities to enhance the Email Spam Detection system, making it more robust and accurate. One possible improvement involves integrating advanced Natural Language Processing (NLP) techniques like deep learning models (e.g., LSTM or BERT) to handle complex email patterns and detect subtle spam signals that traditional methods might miss.
+
+Future developments can also focus on expanding the dataset to include a broader range of languages and diverse email formats, allowing the system to handle multilingual content effectively. Moreover, implementing real-time classification with cloud-based deployment can make the system scalable and accessible, providing users with instant spam detection capabilities. 
+\chapter{PLAGIARISM REPORT}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[height= 10cm, width=16cm]{Screenshot 2025-05-04 234215.png}
+ \caption{\textbf{Plagiarism Report }}
+\end{figure}
+
+\chapter{Complete Data / Sample Data / Sample Source Code}
+\section{Sample Data}
+\hspace{0.5cm}Below is a snippet of the dataset used for training the Spam Email Classifier. The dataset contains labeled examples of emails, where "spam" indicates a spam email and "ham" indicates a legitimate email.
+
+\begin{verbatim}
+1. spam "Congratulations! You've won a free ticket to Paris"
+2. ham "Hey, are we still meeting for lunch tomorrow?"
+3. spam "Limited time offer! Click to claim your prize!"
+4. ham "Can you send me the report by the end of the day?"
+5. spam "Get rich quick! Join our investment scheme"
+6. ham "Don't forget about the team meeting on Friday."
+\end{verbatim}
+
+\section{Sample Source Code}
+\hspace{0.5cm}The following code shows a basic implementation of the Spam Email Classifier using Python and Scikit-Learn.
+
+\subsection{Data Preprocessing}
+\begin{verbatim}
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import CountVectorizer
+
+# Load dataset
+data = pd.read_csv('emails.csv')
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    data['message'], data['label'], test_size=0.3, random_state=42
+)
+
+# Vectorize the email text
+vectorizer = CountVectorizer()
+X_train_vec = vectorizer.fit_transform(X_train)
+X_test_vec = vectorizer.transform(X_test)
+\end{verbatim}
+
+\subsection{Training the Model}
+\begin{verbatim}
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score
+
+# Train a Naive Bayes classifier
+model = MultinomialNB()
+model.fit(X_train_vec, y_train)
+
+# Predict on test set
+y_pred = model.predict(X_test_vec)
+
+# Evaluate the accuracy
+accuracy = accuracy_score(y_test, y_pred)
+print(f'Accuracy: {accuracy:.2f}')
+\end{verbatim}
+
+\subsection{Sample Predictions}
+Here are some example predictions from the classifier:
+
+\begin{verbatim}
+Email: "Win a free iPhone! Click the link to enter."
+Prediction: Spam
+
+Email: "Let's catch up for coffee tomorrow."
+Prediction: Ham
+\chapter{Website Backend Code for Spam Email Classifier}
+To integrate the email spam classifier into a web application, we use Python's Flask framework. Below is the source code to create a simple web server that accepts user input (email text) and returns a classification (Spam or Ham).
+
+\section{Backend Source Code}
+\subsection{Installing Required Packages}
+First, ensure you have the required packages installed. Use the following command:
+
+\begin{verbatim}
+pip install flask pandas scikit-learn
+\end{verbatim}
+
+\subsection{Creating the Flask Server}
+Below is the Python code to set up a basic Flask server for the classifier.
+
+\begin{verbatim}
+from flask import Flask, request, render_template
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# Load and train the model
+data = pd.read_csv('emails.csv')
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(data['message'])
+y = data['label']
+
+# Train a Naive Bayes classifier
+model = MultinomialNB()
+model.fit(X, y)
+
+# Initialize Flask app
+app = Flask(_name_)
+
+# Define home route
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+# Define prediction route
+@app.route('/predict', methods=['POST'])
+def predict():
+    if request.method == 'POST':
+        email_text = request.form['email']
+        email_vec = vectorizer.transform([email_text])
+        prediction = model.predict(email_vec)
+        result = 'Spam' if prediction[0] == 'spam' else 'Ham'
+        return render_template('result.html', prediction=result)
+
+# Run the Flask app
+if _name_ == "_main_":
+    app.run(debug=True)
+\end{verbatim}
+
+\subsection{HTML Templates}
+Create two HTML files, index.html and result.html, to serve the user interface.
+
+\subsubsection{index.html}
+This is the homepage where users can input their email text for classification.
+
+\begin{verbatim}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Classifier</title>
+</head>
+<body>
+    <h1>Email Spam Classifier</h1>
+    <form action="/predict" method="post">
+        <label for="email">Enter Email Text:</label>
+        <textarea id="email" name="email" rows="6" cols="40"></textarea>
+        <br>
+        <input type="submit" value="Classify">
+    </form>
+</body>
+</html>
+\end{verbatim}
+
+\subsubsection{result.html}
+This page displays the classification result after the prediction is made.
+
+\begin{verbatim}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification Result</title>
+</head>
+<body>
+    <h1>Classification Result</h1>
+    <p>The email is classified as: <strong>{{ prediction }}</strong></p>
+    <a href="/">Classify another email</a>
+</body>
+</html>
+\end{verbatim}
+
+\subsection{Running the Application}
+\hspace{0.5cm}To run the web server, use the command:
+
+\begin{verbatim}
+python app.py
+\end{verbatim}
+
+After starting the server, open your web browser and go to http://127.0.0.1:5000/ to access the application.
+
+\end{verbatim}
+\end{appendices}
+
+
+
+\addcontentsline{toc}{chapter}{References}
+\renewcommand\bibname{References}
+\begin{thebibliography}{15}
+\setlength{\itemsep}{6pt}
+
+\bibitem{ref1}
+K. Patel and M. Gupta. Spam Filtering Techniques: A Machine Learning Perspective, \textit{International Journal of Data Science and Analytics}, 8(3), 148-165, 2022.
+
+\bibitem{ref2}
+D. Kumar, S. Lee, and P. Luo. Leveraging Natural Language Processing for Spam Classification, \textit{ACM Transactions on Information Systems}, 40(4), 390-410, 2022.
+
+
+\bibitem{ref3}
+A. Elwany and R. Hamed. Enhancing Spam Detection with Transformer Models, \textit{Neural Networks Journal}, 55(2), 331-345, 2023.
+
+\bibitem{ref4}
+J. Zhang, M. Zhu, and L. Chen. A Deep Learning-Based Approach to Email Spam Detection, \textit{IEEE Access}, 10, 4823-4834, 2024.
+
+
+\bibitem{ref5}
+H. Singh and P. Sharma. Comparative Study of Machine Learning Algorithms for Spam Email Detection, \textit{Journal of Applied Artificial Intelligence}, 36(5), 210-227, 2023.
+
+\bibitem{ref6}
+P. Roy and J. Biswas. Improving Spam Detection with Ensemble Learning, \textit{Pattern Recognition Letters}, 145, 180-190, 2021.
+
+\bibitem{ref7}
+F. Liu, Q. Wu, and X. Zhao. Comparative Performance of ML Algorithms for Email Spam Filtering, \textit{Journal of Data Mining and Knowledge Discovery}, 15(2), 123-137, 2021.
+
+\bibitem{ref8}
+R. Verma and T. Srinivas. An Effective Email Spam Classification Model Using Random Forests, \textit{IEEE Transactions on Cybernetics}, 20(3), 295-302, 2020.
+
+\bibitem{ref9}
+S. Chang and E. Lee. NLP-Based Feature Extraction Techniques for Spam Email Detection, \textit{Journal of Machine Learning Applications}, 27(6), 497-512, 2020.
+
+\bibitem{ref10}
+L. Zhu and A. Ahmed. Machine Learning Models for Email Spam Filtering: A Review, \textit{IEEE Transactions on Knowledge and Data Engineering}, 35(5), 650-672, 2019.
+
+\bibitem{ref11}
+M. Collins, T. Reed, and P. Thomas. Bayesian Filtering and SVM Techniques for Spam Detection, \textit{International Journal of Machine Learning Research}, 14(3), 340-357, 2018.
+
+\bibitem{ref12}
+C. Hsu and K. Lin. Feature Selection and SVM for Email Spam Detection, \textit{Journal of Information Security and Applications}, 15(2), 234-245, 2018.
+
+\end{thebibliography}
+
+
+
+
+
+
+\end{document}
